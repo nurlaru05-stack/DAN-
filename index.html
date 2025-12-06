@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataHub ВУЗ-ов РК - Каталог университетов Казахстана</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <style>
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #e53935;
+            --accent-color: #ff9900;
+            --light-color: #f5f5f5;
+            --dark-color: #333;
+            --success-color: #4CAF50;
+            --text-color: #333;
+            --text-light: #666;
+            --font-size-normal: 16px;
+            --font-size-large: 18px;
+            --font-size-xlarge: 24px;
+            --ai-color: #667eea;
+        }
+
+        /* Стили для доступности */
+        .accessibility-panel {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 15px;
+            width: 250px;
+            display: none;
+        }
+
+        .accessibility-panel.active {
+            display: block;
+        }
+
+        .accessibility-btn {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1001;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .high-contrast {
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+
+        .high-contrast-text {
+            color: #fff !important;
+        }
+
+        .high-contrast-light {
+            background-color: #222 !important;
+            color: #eee !important;
+        }
+
+        .text-large {
+            font-size: 1.3em !important;
+        }
+
+        .text-xlarge {
+            font-size: 1.6em !important;
+        }
+
+        .reader-mode {
+            line-height: 1.8 !important;
+            letter-spacing: 0.5px !important;
+            font-family: 'Georgia', serif !important;
+            background-color: #f8f5e6 !important;
+        }
+
+        .reader-mode .container {
+            max-width: 800px !important;
+        }
+
+        .speech-controls {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .speech-controls button {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+            font-size: var(--font-size-normal);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-box {
+            display: flex;
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            border: none;
+            padding: 8px 12px;
+            width: 250px;
+        }
+
+        .search-box button {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-switcher button {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .lang-switcher button.active {
+            background: white;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .lang-switcher button:hover:not(.active) {
+            background: rgba(255,255,255,0.2);
+        }
+
+        nav {
+            background-color: #002244;
+            padding: 10px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            justify-content: space-between;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .dropdown {
+            position: absolute;
+            background: white;
+            color: var(--dark-color);
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 100;
+            border-radius: 4px;
+        }
+
+        .dropdown li a {
+            color: var(--dark-color);
+        }
+
+        .dropdown li a:hover {
+            background-color: var(--light-color);
+        }
+
+        .nav-menu li:hover .dropdown {
+            display: block;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(0,51,102,0.8), rgba(0,51,102,0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #e68900;
+            transform: translateY(-2px);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Main sections */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        /* University catalog */
+        .catalog-filters {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            margin-right: 5px;
+        }
+
+        .filter-group select, .filter-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .universities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .university-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .university-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .university-img {
+            height: 180px;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .university-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .university-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        .university-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .university-description {
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .compare-checkbox {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .compare-checkbox input {
+            margin-right: 8px;
+        }
+
+        /* University Selector */
+        .university-selector {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .university-selector select {
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            min-width: 300px;
+        }
+
+        .university-details {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .university-details.hidden {
+            display: none;
+        }
+
+        .detail-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .feature-card p {
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* 3D Tour */
+        .tour-container {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .tour-placeholder {
+            background: #ddd;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tour-placeholder i {
+            font-size: 5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Comparison tool */
+        .comparison-tool {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .comparison-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .comparison-table {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            z-index: 1000;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 15px;
+            width: 300px;
+            display: none;
+        }
+
+        .settings-panel.active {
+            display: block;
+        }
+
+        .settings-btn {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            z-index: 1001;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .settings-group {
+            margin-bottom: 15px;
+        }
+
+        .settings-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .settings-group input,
+        .settings-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .api-status {
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .api-status.connected {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .api-status.disconnected {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 4px;
+            z-index: 2000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 400px;
+        }
+
+        .notification.success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .notification.error {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .notification.info {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-color);
+                z-index: 100;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-box input {
+                width: 200px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .settings-panel {
+                width: 280px;
+                left: 10px;
+            }
+
+            .comparison-controls {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .universities-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+            }
+            
+            .comparison-controls select {
+                width: 100%;
+            }
+            
+            .settings-panel {
+                width: 90%;
+                left: 5%;
+            }
+
+            .university-selector select {
+                min-width: 100%;
+            }
+        }
+
+        /* Skip to content link for accessibility */
+        .skip-to-content {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px;
+            z-index: 1001;
+            text-decoration: none;
+        }
+
+        .skip-to-content:focus {
+            top: 0;
+        }
+
+        /* Accessibility button styles */
+        .accessibility-btn-small {
+            padding: 8px 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px 0;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .accessibility-btn-small:hover {
+            background: #002244;
+        }
+
+        .accessibility-option {
+            margin-bottom: 10px;
+        }
+
+        /* Кнопки для отображения отдельных разделов */
+        .details-buttons {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .detail-btn {
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        
+        .detail-btn:hover {
+            background-color: #c62828;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        
+        .detail-btn[data-section="all"] {
+            background-color: var(--primary-color);
+        }
+        
+        .detail-btn[data-section="all"]:hover {
+            background-color: #002244;
+        }
+        
+        .detail-content {
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent-color);
+            line-height: 1.7;
+            margin-top: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ИИ чат стильдері */
+        .ai-chat-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1001;
+            background: linear-gradient(135deg, var(--ai-color), #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .ai-chat-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .ai-chat-panel {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            z-index: 1000;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            width: 380px;
+            height: 550px;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .ai-chat-panel.active {
+            display: flex;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, var(--ai-color), #764ba2);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chat-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+        
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.5;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .message.user {
+            background: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message.ai {
+            background: white;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .message.ai:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -10px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .chat-input-container {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background: white;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .chat-input:focus {
+            border-color: var(--ai-color);
+        }
+        
+        .chat-send {
+            background: var(--ai-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+        
+        .chat-send:hover {
+            background: #5a67d8;
+        }
+        
+        .quick-questions {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background: #f8f9fa;
+        }
+        
+        .quick-questions h4 {
+            margin-bottom: 10px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .quick-btn {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-color);
+        }
+        
+        .quick-btn:hover {
+            background: var(--ai-color);
+            color: white;
+            border-color: var(--ai-color);
+        }
+        
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            background: white;
+            border-radius: 18px;
+            align-self: flex-start;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .typing-indicator.active {
+            display: flex;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+        }
+        
+        /* Мобильдік адаптация */
+        @media (max-width: 768px) {
+            .ai-chat-panel {
+                width: 90%;
+                right: 5%;
+                height: 500px;
+            }
+            
+            .ai-chat-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Кнопка пропуска к контенту для доступности -->
+    <a href="#main-content" class="skip-to-content">Перейти к основному контенту</a>
+    
+    <!-- Кнопка доступности -->
+    <button class="accessibility-btn" id="accessibilityToggle" aria-label="Открыть панель доступности">
+        <i class="fas fa-universal-access"></i>
+    </button>
+    
+    <!-- Кнопка настроек -->
+    <button class="settings-btn" id="settingsToggle" aria-label="Открыть настройки">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- Кнопка ИИ чата -->
+    <button class="ai-chat-btn" id="aiChatToggle" aria-label="ИИ ассистентті ашу">
+        <i class="fas fa-robot"></i>
+    </button>
+    
+    <!-- Панель доступности -->
+    <div class="accessibility-panel" id="accessibilityPanel">
+        <h3>Настройки доступности</h3>
+        <div class="accessibility-option">
+            <button id="highContrastToggle" class="accessibility-btn-small">
+                <i class="fas fa-adjust"></i> Высокая контрастность
+            </button>
+        </div>
+        <div class="accessibility-option">
+            <button id="textSizeIncrease" class="accessibility-btn-small">
+                <i class="fas fa-search-plus"></i> Увеличить текст
+            </button>
+            <button id="textSizeDecrease" class="accessibility-btn-small">
+                <i class="fas fa-search-minus"></i> Уменьшить текст
+            </button>
+        </div>
+        <div class="accessibility-option">
+            <button id="speakContent" class="accessibility-btn-small">
+                <i class="fas fa-volume-up"></i> Озвучить текущий раздел
+            </button>
+        </div>
+        <div class="accessibility-option">
+            <button id="resetAccessibility" class="accessibility-btn-small">
+                <i class="fas fa-undo"></i> Сбросить настройки
+            </button>
+        </div>
+    </div>
+    
+    <!-- Упрощенная панель настроек API -->
+    <div class="settings-panel" id="settingsPanel">
+        <h3><i class="fas fa-cog"></i> Настройки AI</h3>
+        
+        <div class="settings-group">
+            <label for="aiModel">AI Модель:</label>
+            <select id="aiModel">
+                <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                <option value="gpt-4">GPT-4</option>
+            </select>
+            <small style="color: var(--success-color); font-weight: 500; margin-top: 5px; display: block;">
+                API ключ настроен и готов к работе
+            </small>
+        </div>
+        
+        <div id="apiStatus" class="api-status">
+            <i class="fas fa-circle"></i> <span>Проверка соединения...</span>
+        </div>
+        
+        <button id="saveSettings" class="cta-button" style="width: 100%; padding: 10px; margin-top: 10px;">
+            <i class="fas fa-save"></i> Сохранить настройки
+        </button>
+        
+        <button id="testApiConnection" class="cta-button" style="width: 100%; padding: 10px; margin-top: 5px; background: var(--success-color);">
+            <i class="fas fa-plug"></i> Проверить подключение
+        </button>
+    </div>
+
+    <!-- ИИ чат панелі -->
+    <div class="ai-chat-panel" id="aiChatPanel">
+        <div class="chat-header">
+            <h3>
+                <i class="fas fa-robot"></i>
+                DataHub AI Ассистенті
+            </h3>
+            <button class="chat-close" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai">
+                Сәлем! Мен DataHub AI ассистентімін. Сізге қазақстандық университеттер туралы ақпаратта көмектесе аламын. 
+                Төмендегі дайын сұрақтарды таңдаңыз немесе өз сұрағыңызды жазыңыз.
+                <div class="message-time">қазір</div>
+            </div>
+        </div>
+        
+        <div class="quick-questions">
+            <h4>Дайын сұрақтар:</h4>
+            <div class="quick-buttons">
+                <button class="quick-btn" data-question="Назарбаев Университетінің рейтингі қандай?">Назарбаев Университетінің рейтингі</button>
+                <button class="quick-btn" data-question="Қандай университеттерде медицина бағдарламалары бар?">Медицина бағдарламалары</button>
+                <button class="quick-btn" data-question="Алматы қаласында қандай университеттер бар?">Алматыдағы университеттер</button>
+                <button class="quick-btn" data-question="Қандай университеттерде төлемсіз оқу мүмкіндігі бар?">Төлемсіз оқу</button>
+                <button class="quick-btn" data-question="Қандай университеттерде техникалық бағыттар күшті?">Техникалық бағыттар</button>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Сұрағыңызды жазыңыз...">
+            <button class="chat-send" id="chatSend">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+        
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap" style="font-size: 2.5rem;"></i>
+                    <div>
+                        <h1>Data<span>Hub</span> ВУЗ-ов РК</h1>
+                        <p>Каталог университетов Казахстана</p>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Поиск университета...">
+                        <button id="searchButton"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="lang-switcher">
+                        <button class="active" id="langRu">RU</button>
+                        <button id="langKk">KK</button>
+                        <button id="langEn">EN</button>
+                    </div>
+                    
+                    <button class="mobile-menu-btn" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#catalog" class="active"><i class="fas fa-university"></i> Каталог ВУЗов</a></li>
+                    <li><a href="#comparison"><i class="fas fa-balance-scale"></i> Сравнение</a></li>
+                    <li><a href="#details"><i class="fas fa-info-circle"></i> Детальная информация</a></li>
+                    <li><a href="#tour"><i class="fas fa-street-view"></i> 3D Тур</a></li>
+                    <li><a href="#features"><i class="fas fa-star"></i> Особенности</a></li>
+                    <li>
+                        <a href="#more"><i class="fas fa-ellipsis-h"></i> Еще</a>
+                        <ul class="dropdown">
+                            <li><a href="#news"><i class="fas fa-newspaper"></i> Новости образования</a></li>
+                            <li><a href="#articles"><i class="fas fa-book"></i> Статьи</a></li>
+                            <li><a href="#contacts"><i class="fas fa-phone-alt"></i> Контакты</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h2>Найдите идеальный университет в Казахстане</h2>
+                <p>Платформа DataHub ВУЗ-ов РК предоставляет полную информацию о всех университетах Казахстана. Сравнивайте программы, рейтинги, стоимость обучения и многое другое.</p>
+                <a href="#catalog" class="cta-button"><i class="fas fa-search"></i> Начать поиск</a>
+                <a href="#aiChatPanel" class="cta-button secondary" id="heroChatBtn"><i class="fas fa-robot"></i> Спросить у ИИ</a>
+            </div>
+        </section>
+
+        <!-- University Catalog -->
+        <section id="catalog">
+            <div class="container">
+                <h2 class="section-title">Каталог университетов</h2>
+                
+                <div class="catalog-filters">
+                    <div class="filter-group">
+                        <label for="cityFilter">Город:</label>
+                        <select id="cityFilter">
+                            <option value="all">Все города</option>
+                            <option value="almaty">Алматы</option>
+                            <option value="nur-sultan">Нур-Султан</option>
+                            <option value="shymkent">Шымкент</option>
+                            <option value="karaganda">Караганда</option>
+                            <option value="aktobe">Актобе</option>
+                        </select>
+                        
+                        <label for="typeFilter">Тип ВУЗа:</label>
+                        <select id="typeFilter">
+                            <option value="all">Все типы</option>
+                            <option value="national">Национальный</option>
+                            <option value="state">Государственный</option>
+                            <option value="private">Частный</option>
+                            <option value="international">Международный</option>
+                        </select>
+                        
+                        <label for="programFilter">Направление:</label>
+                        <select id="programFilter">
+                            <option value="all">Все направления</option>
+                            <option value="technical">Техническое</option>
+                            <option value="medical">Медицинское</option>
+                            <option value="humanitarian">Гуманитарное</option>
+                            <option value="economic">Экономическое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <input type="text" id="searchFilter" placeholder="Поиск по названию...">
+                        <button id="applyFilters" class="cta-button">Применить фильтры</button>
+                        <button id="resetFilters" class="cta-button secondary">Сбросить</button>
+                    </div>
+                </div>
+                
+                <div class="universities-grid" id="universitiesGrid">
+                    <!-- University cards will be generated here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- University Details -->
+        <section id="details" style="background-color: #f9f9f9;">
+            <div class="container">
+                <h2 class="section-title">Детальная информация о ВУЗах</h2>
+                
+                <div class="university-selector">
+                    <select id="universitySelect">
+                        <option value="">Выберите университет для подробной информации</option>
+                        <option value="nu">Назарбаев Университет</option>
+                        <option value="kaznu">КазНУ им. аль-Фараби</option>
+                        <option value="kbtu">КБТУ</option>
+                        <option value="sdu">SDU (Университет им. Сулеймана Демиреля)</option>
+                        <option value="kazguu">КАЗГЮУ</option>
+                        <option value="kaznaru">КазНАУ</option>
+                    </select>
+                </div>
+                
+                <div class="details-buttons">
+                    <button class="detail-btn" data-section="all"><i class="fas fa-list"></i> Все разделы</button>
+                    <button class="detail-btn" data-section="programs"><i class="fas fa-graduation-cap"></i> Программы</button>
+                    <button class="detail-btn" data-section="admission"><i class="fas fa-file-signature"></i> Поступление</button>
+                    <button class="detail-btn" data-section="campus"><i class="fas fa-building"></i> Кампус</button>
+                    <button class="detail-btn" data-section="reviews"><i class="fas fa-comments"></i> Отзывы</button>
+                </div>
+                
+                <div class="university-details hidden" id="universityDetails">
+                    <!-- University details will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Tool -->
+        <section id="comparison" style="background-color: var(--light-color);">
+            <div class="container">
+                <h2 class="section-title">Сравнение университетов</h2>
+                
+                <div class="comparison-tool">
+                    <div class="comparison-controls">
+                        <select id="compareUniversity1">
+                            <option value="">Выберите первый университет</option>
+                            <option value="nu">Назарбаев Университет</option>
+                            <option value="kaznu">КазНУ им. аль-Фараби</option>
+                            <option value="kbtu">КБТУ</option>
+                            <option value="sdu">SDU (Университет им. Сулеймана Демиреля)</option>
+                            <option value="kazguu">КАЗГЮУ</option>
+                        </select>
+                        
+                        <select id="compareUniversity2">
+                            <option value="">Выберите второй университет</option>
+                            <option value="nu">Назарбаев Университет</option>
+                            <option value="kaznu">КазНУ им. аль-Фараби</option>
+                            <option value="kbtu">КБТУ</option>
+                            <option value="sdu">SDU (Университет им. Сулеймана Демиреля)</option>
+                            <option value="kazguu">КАЗГЮУ</option>
+                        </select>
+                        
+                        <button id="compareButton" class="cta-button">Сравнить</button>
+                    </div>
+                    
+                    <div class="comparison-table" id="comparisonTable">
+                        <!-- Comparison table will be generated here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Tour -->
+        <section id="tour">
+            <div class="container">
+                <h2 class="section-title">3D Тур по кампусам</h2>
+                
+                <div class="tour-container">
+                    <p>Ознакомьтесь с виртуальными турами по кампусам ведущих университетов Казахстана. Вы можете "пройтись" по территории, посмотреть аудитории, библиотеки и общежития.</p>
+                    
+                    <div class="tour-placeholder">
+                        <i class="fas fa-university"></i>
+                        <h3>Виртуальный тур</h3>
+                        <p>Выберите университет для просмотра 3D тура</p>
+                        <div style="margin-top: 20px;">
+                            <button class="cta-button" id="tourNu">Назарбаев Университет</button>
+                            <button class="cta-button" id="tourKaznu">КазНУ им. аль-Фараби</button>
+                            <button class="cta-button" id="tourKbtu">КБТУ</button>
+                        </div>
+                    </div>
+                    
+                    <p><small>Для наилучшего опыта используйте гарнитуру VR или режим полного экрана.</small></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" style="background-color: #f9f9f9;">
+            <div class="container">
+                <h2 class="section-title">Наши возможности</h2>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Полная база данных</h3>
+                        <p>Информация обо всех аккредитованных университетах Казахстана с регулярным обновлением данных.</p>
+                        <a href="#catalog" class="cta-button secondary">Подробнее</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>Умное сравнение</h3>
+                        <p>Сравнивайте до 5 университетов одновременно по ключевым параметрам: стоимость, рейтинг, программы.</p>
+                        <a href="#comparison" class="cta-button secondary">Сравнить</a>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>ИИ ассистент</h3>
+                        <p>Получите персонализированные рекомендации по выбору университета от нашего ИИ-ассистента.</p>
+                        <button class="cta-button secondary" id="featureChatBtn">Спросить ИИ</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                        <h3>Виртуальные туры</h3>
+                        <p>3D туры по кампусам позволяют "посетить" университет, не выходя из дома.</p>
+                        <a href="#tour" class="cta-button secondary">Посмотреть туры</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>DataHub ВУЗ-ов РК</h3>
+                    <p>Официальный каталог университетов Казахстана. Все данные предоставлены Министерством образования и науки РК.</p>
+                    <div style="margin-top: 15px;">
+                        <a href="#" style="margin-right: 10px;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="margin-right: 10px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="margin-right: 10px;"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Разделы</h3>
+                    <ul>
+                        <li><a href="#catalog">Каталог ВУЗов</a></li>
+                        <li><a href="#comparison">Сравнение</a></li>
+                        <li><a href="#details">Детальная информация</a></li>
+                        <li><a href="#tour">3D Тур</a></li>
+                        <li><a href="#features">Возможности</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="#">Министерство образования РК</a></li>
+                        <li><a href="#">НАО "IQAA" (аккредитация)</a></li>
+                        <li><a href="#">ЕНТ/КТА информация</a></li>
+                        <li><a href="#">Гранты и стипендии</a></li>
+                        <li><a href="#">Статистика поступления</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Нур-Султан, ул. Мангилик Ел, 55</li>
+                        <li><i class="fas fa-phone"></i> +7 (7172) 123-456</li>
+                        <li><i class="fas fa-envelope"></i> info@datahub-uni.kz</li>
+                        <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 DataHub ВУЗ-ов РК. Все права защищены.</p>
+                <p>Этот сайт является официальным информационным ресурсом Министерства образования и науки Республики Казахстан.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification container -->
+    <div id="notificationContainer"></div>
+
+    <script>
+        // Основные данные университетов
+        const universitiesData = {
+            "nu": {
+                id: "nu",
+                name: "Назарбаев Университет",
+                city: "Нур-Султан",
+                type: "national",
+                programs: ["technical", "medical", "economic", "humanitarian"],
+                founded: 2010,
+                students: 5000,
+                rating: 9.8,
+                description: "Ведущий исследовательский университет Казахстана, созданный по инициативе Первого Президента Н.А. Назарбаева.",
+                fullDescription: "Назарбаев Университет - это автономная организация образования, являющаяся национальным исследовательским университетом. Университет сотрудничает с ведущими мировыми университетами и исследовательскими центрами.",
+                programsList: ["Школа инженерии", "Школа наук и технологий", "Школа медицины", "Высшая школа бизнеса", "Школа гуманитарных и социальных наук"],
+                admission: "Поступление осуществляется на основе конкурсного отбора. Требуется высокий балл ЕНТ/КТА, знание английского языка (IELTS/TOEFL), прохождение вступительных экзаменов NU.",
+                cost: "Обучение на грантовой основе для большинства студентов. Для платного обучения стоимость составляет примерно 8-10 млн тенге в год.",
+                campus: "Современный кампус площадью 100 га с передовой инфраструктурой, лабораториями, библиотекой, спортивными сооружениями и общежитиями.",
+                reviews: "Высокий уровень преподавания, международные преподаватели, современное оборудование. Студенты отмечают высокую нагрузку и интенсивность обучения."
+            },
+            "kaznu": {
+                id: "kaznu",
+                name: "КазНУ им. аль-Фараби",
+                city: "Алматы",
+                type: "national",
+                programs: ["technical", "humanitarian", "economic", "medical"],
+                founded: 1934,
+                students: 20000,
+                rating: 9.2,
+                description: "Крупнейший и один из старейших университетов Казахстана, носящий имя великого ученого аль-Фараби.",
+                fullDescription: "Казахский национальный университет имени аль-Фараби - ведущий многопрофильный университет страны. Входит в топ-300 лучших университетов мира по рейтингу QS.",
+                programsList: ["Факультет механики и математики", "Факультет физики и технологий", "Факультет химии и химической технологии", "Филологический факультет", "Юридический факультет", "Экономический факультет"],
+                admission: "Поступление по результатам ЕНТ. Проходные баллы зависят от специальности. Есть квоты для сельской молодежи и обладателей 'Алтын белгі'.",
+                cost: "Государственные гранты покрывают обучение для 40% студентов. Платное обучение - 1.5-3 млн тенге в год в зависимости от специальности.",
+                campus: "Главный кампус в Алматы включает 15 учебных корпусов, научную библиотеку, ботанический сад, спортивный комплекс и 8 общежитий.",
+                reviews: "Сильные традиции, высококвалифицированные преподаватели, большое количество бюджетных мест. Студенты отмечают хорошую научную базу и активную студенческую жизнь."
+            },
+            "kbtu": {
+                id: "kbtu",
+                name: "КБТУ",
+                city: "Алматы",
+                type: "state",
+                programs: ["technical", "economic"],
+                founded: 2001,
+                students: 8000,
+                rating: 8.9,
+                description: "Казахстанско-Британский технический университет - ведущий технический вуз страны с британской системой образования.",
+                fullDescription: "КБТУ готовит специалистов в области нефтегазовой инженерии, информационных технологий, морских технологий, бизнеса и экономики. Дипломы признаются в Великобритании.",
+                programsList: ["Нефтегазовое дело", "Информационные технологии", "Химическая инженерия", "Морские технологии", "Бизнес и экономика", "Геология и разведка"],
+                admission: "Поступление по результатам ЕНТ/КТА. Дополнительные требования для некоторых специальностей. Знание английского языка обязательно для большинства программ.",
+                cost: "Стоимость обучения: 2.5-4.5 млн тенге в год. Есть гранты от нефтяных компаний и государственные образовательные гранты.",
+                campus: "Кампус в центре Алматы с современными лабораториями, компьютерными классами, библиотекой и спортивными залами.",
+                reviews: "Сильная техническая подготовка, хорошие связи с промышленностью, современное оборудование. Выпускники востребованы в нефтегазовом секторе."
+            },
+            "sdu": {
+                id: "sdu",
+                name: "SDU (Университет им. Сулеймана Демиреля)",
+                city: "Алматы",
+                type: "private",
+                programs: ["technical", "economic", "humanitarian"],
+                founded: 1996,
+                students: 7000,
+                rating: 8.5,
+                description: "Частный университет, предлагающий образование по американской модели с акцентом на лидерство и инновации.",
+                fullDescription: "Университет имени Сулеймана Демиреля предоставляет образование на казахском, русском и английском языках. Сотрудничает с университетами США и Европы.",
+                programsList: ["Инженерия и естественные науки", "Педагогика и гуманитарные науки", "Бизнес и социальные науки", "Юриспруденция", "Искусство и дизайн"],
+                admission: "Поступление по результатам ЕНТ/КТА или внутренних экзаменов университета. Требуется собеседование для некоторых специальностей.",
+                cost: "Стоимость обучения: 1.8-3.5 млн тенге в год. Есть скидки для отличников и система рассрочки платежа.",
+                campus: "Кампус в пригороде Алматы (Каргалы) на 60 га с современной инфраструктурой, общежитиями и спортивными сооружениями.",
+                reviews: "Качественное образование, индивидуальный подход к студентам, активная внеучебная деятельность. Хорошие условия для проживания в кампусе."
+            },
+            "kazguu": {
+                id: "kazguu",
+                name: "КАЗГЮУ",
+                city: "Нур-Султан",
+                type: "state",
+                programs: ["economic", "humanitarian"],
+                founded: 1994,
+                students: 6000,
+                rating: 8.7,
+                description: "Казахстанский университет международных отношений и мировых языков - ведущий вуз в области международных отношений и лингвистики.",
+                fullDescription: "КАЗГЮУ готовит специалистов в области международных отношений, дипломатии, права, экономики, журналистики и иностранных языков.",
+                programsList: ["Международные отношения", "Иностранные языки", "Юриспруденция", "Экономика и бизнес", "Журналистика", "Востоковедение"],
+                admission: "Поступление по результатам ЕНТ. Для языковых специальностей требуется дополнительное тестирование. Высокий конкурс на специальности международных отношений.",
+                cost: "Государственные гранты покрывают обучение для 35% студентов. Платное обучение - 1.8-2.8 млн тенге в год.",
+                campus: "Кампус в центре Нур-Султана с современными аудиториями, лингафонными кабинетами, библиотекой и конференц-залами.",
+                reviews: "Сильная языковая подготовка, возможности для международных стажировок, высокий уровень преподавания. Выпускники работают в государственных органах и международных организациях."
+            },
+            "kaznaru": {
+                id: "kaznaru",
+                name: "КазНАУ",
+                city: "Алматы",
+                type: "state",
+                programs: ["technical", "economic"],
+                founded: 1929,
+                students: 12000,
+                rating: 8.3,
+                description: "Казахский национальный аграрный университет - ведущий аграрный вуз Центральной Азии.",
+                fullDescription: "КазНАУ готовит специалистов для агропромышленного комплекса: агрономов, ветеринаров, инженеров, экономистов, экологов.",
+                programsList: ["Агрономия и почвоведение", "Ветеринария", "Технология перерабатывающих производств", "Водные ресурсы и мелиорация", "Экономика АПК", "Лесное хозяйство"],
+                admission: "Поступление по результатам ЕНТ. Есть квоты для сельской молодежи. Для творческих специальностей требуются дополнительные испытания.",
+                cost: "Государственные гранты покрывают обучение для 45% студентов. Платное обучение - 1.2-2.2 млн тенге в год.",
+                campus: "Кампус включает учебные корпуса, научно-исследовательские лаборатории, опытные поля, ботанический сад и общежития.",
+                reviews: "Практикоориентированное обучение, сильная научная школа, хорошие связи с сельскохозяйственными предприятиями. Востребованные специальности для сельских регионов."
+            }
+        };
+
+        // DOM элементы
+        const accessibilityToggle = document.getElementById('accessibilityToggle');
+        const accessibilityPanel = document.getElementById('accessibilityPanel');
+        const settingsToggle = document.getElementById('settingsToggle');
+        const settingsPanel = document.getElementById('settingsPanel');
+        const aiChatToggle = document.getElementById('aiChatToggle');
+        const aiChatPanel = document.getElementById('aiChatPanel');
+        const chatClose = document.getElementById('chatClose');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const quickButtons = document.querySelectorAll('.quick-btn');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const universitiesGrid = document.getElementById('universitiesGrid');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const cityFilter = document.getElementById('cityFilter');
+        const typeFilter = document.getElementById('typeFilter');
+        const programFilter = document.getElementById('programFilter');
+        const searchFilter = document.getElementById('searchFilter');
+        const applyFilters = document.getElementById('applyFilters');
+        const resetFilters = document.getElementById('resetFilters');
+        const universitySelect = document.getElementById('universitySelect');
+        const universityDetails = document.getElementById('universityDetails');
+        const detailButtons = document.querySelectorAll('.detail-btn');
+        const compareUniversity1 = document.getElementById('compareUniversity1');
+        const compareUniversity2 = document.getElementById('compareUniversity2');
+        const compareButton = document.getElementById('compareButton');
+        const comparisonTable = document.getElementById('comparisonTable');
+        const tourNu = document.getElementById('tourNu');
+        const tourKaznu = document.getElementById('tourKaznu');
+        const tourKbtu = document.getElementById('tourKbtu');
+        const langRu = document.getElementById('langRu');
+        const langKk = document.getElementById('langKk');
+        const langEn = document.getElementById('langEn');
+        const notificationContainer = document.getElementById('notificationContainer');
+        const highContrastToggle = document.getElementById('highContrastToggle');
+        const textSizeIncrease = document.getElementById('textSizeIncrease');
+        const textSizeDecrease = document.getElementById('textSizeDecrease');
+        const speakContent = document.getElementById('speakContent');
+        const resetAccessibility = document.getElementById('resetAccessibility');
+        const heroChatBtn = document.getElementById('heroChatBtn');
+        const featureChatBtn = document.getElementById('featureChatBtn');
+
+        // Текущий выбранный университет для деталей
+        let currentUniversity = null;
+        let currentDetailSection = 'all';
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Генерация карточек университетов
+            generateUniversityCards();
+            
+            // Инициализация API статуса
+            initializeApiStatus();
+            
+            // Настройка доступности
+            setupAccessibility();
+            
+            // Настройка ИИ чата
+            setupChat();
+            
+            // Настройка уведомлений
+            showNotification('Добро пожаловать на DataHub ВУЗ-ов РК!', 'info');
+        });
+
+        // Функция генерации карточек университетов
+        function generateUniversityCards() {
+            universitiesGrid.innerHTML = '';
+            
+            Object.values(universitiesData).forEach(university => {
+                const card = document.createElement('div');
+                card.className = 'university-card';
+                card.dataset.id = university.id;
+                card.dataset.city = getCityValue(university.city);
+                card.dataset.type = university.type;
+                card.dataset.programs = university.programs.join(',');
+                
+                const icon = getUniversityIcon(university.id);
+                const cityText = getCityText(university.city);
+                
+                card.innerHTML = `
+                    <div class="university-img" style="background: ${getUniversityColor(university.id)};">
+                        <i class="${icon}"></i>
+                    </div>
+                    <div class="university-info">
+                        <h3>${university.name}</h3>
+                        <div class="university-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> ${cityText}</span>
+                            <span><i class="fas fa-star"></i> ${university.rating}/10</span>
+                        </div>
+                        <div class="university-description">
+                            ${university.description}
+                        </div>
+                        <div class="university-meta">
+                            <span><i class="fas fa-users"></i> ${university.students} студентов</span>
+                            <span><i class="fas fa-calendar-alt"></i> Основан в ${university.founded}</span>
+                        </div>
+                        <div class="compare-checkbox">
+                            <input type="checkbox" id="compare-${university.id}" data-university="${university.id}">
+                            <label for="compare-${university.id}">Добавить к сравнению</label>
+                        </div>
+                    </div>
+                `;
+                
+                universitiesGrid.appendChild(card);
+                
+                // Добавляем обработчик клика на карточку
+                card.addEventListener('click', function(e) {
+                    if (!e.target.closest('.compare-checkbox')) {
+                        showUniversityDetails(university.id);
+                        // Прокручиваем к разделу с деталями
+                        document.getElementById('details').scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // Настраиваем чекбоксы для сравнения
+            setupCompareCheckboxes();
+        }
+
+        // Функция отображения деталей университета
+        function showUniversityDetails(universityId) {
+            currentUniversity = universitiesData[universityId];
+            if (!currentUniversity) return;
+            
+            // Устанавливаем выбранный университет в селекторе
+            universitySelect.value = universityId;
+            
+            // Показываем детали
+            updateUniversityDetails();
+            universityDetails.classList.remove('hidden');
+            
+            // Прокручиваем к деталям
+            universityDetails.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Функция обновления деталей университета
+        function updateUniversityDetails() {
+            if (!currentUniversity) return;
+            
+            const sections = {
+                all: `
+                    <div class="detail-section">
+                        <h3><i class="fas fa-info-circle"></i> Об университете</h3>
+                        <p>${currentUniversity.fullDescription}</p>
+                    </div>
+                    <div class="detail-section">
+                        <h3><i class="fas fa-graduation-cap"></i> Программы и специальности</h3>
+                        <ul>
+                            ${currentUniversity.programsList.map(program => `<li>${program}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <h3><i class="fas fa-file-signature"></i> Условия поступления</h3>
+                        <p>${currentUniversity.admission}</p>
+                    </div>
+                    <div class="detail-section">
+                        <h3><i class="fas fa-building"></i> Кампус и инфраструктура</h3>
+                        <p>${currentUniversity.campus}</p>
+                    </div>
+                    <div class="detail-section">
+                        <h3><i class="fas fa-comments"></i> Отзывы студентов</h3>
+                        <p>${currentUniversity.reviews}</p>
+                    </div>
+                `,
+                programs: `
+                    <div class="detail-content">
+                        <h4><i class="fas fa-graduation-cap"></i> Программы и специальности</h4>
+                        <ul>
+                            ${currentUniversity.programsList.map(program => `<li>${program}</li>`).join('')}
+                        </ul>
+                        <p><strong>Направления подготовки:</strong> ${currentUniversity.programs.map(p => getProgramName(p)).join(', ')}</p>
+                    </div>
+                `,
+                admission: `
+                    <div class="detail-content">
+                        <h4><i class="fas fa-file-signature"></i> Условия поступления</h4>
+                        <p>${currentUniversity.admission}</p>
+                        <p><strong>Проходной балл (2023):</strong> ${getAdmissionScore(currentUniversity.id)}</p>
+                        <p><strong>Документы для поступления:</strong></p>
+                        <ul>
+                            <li>Документ об образовании (аттестат/диплом)</li>
+                            <li>Сертификат ЕНТ/КТА</li>
+                            <li>Медицинская справка 086-У</li>
+                            <li>6 фотографий 3x4</li>
+                            <li>Копия удостоверения личности</li>
+                        </ul>
+                    </div>
+                `,
+                campus: `
+                    <div class="detail-content">
+                        <h4><i class="fas fa-building"></i> Кампус и инфраструктура</h4>
+                        <p>${currentUniversity.campus}</p>
+                        <p><strong>Инфраструктура кампуса:</strong></p>
+                        <ul>
+                            <li>Учебные корпуса: ${getCampusInfo(currentUniversity.id, 'buildings')}</li>
+                            <li>Общежития: ${getCampusInfo(currentUniversity.id, 'dormitories')}</li>
+                            <li>Библиотека: ${getCampusInfo(currentUniversity.id, 'library')}</li>
+                            <li>Спортивные сооружения: ${getCampusInfo(currentUniversity.id, 'sports')}</li>
+                            <li>Столовые и кафе: ${getCampusInfo(currentUniversity.id, 'cafes')}</li>
+                        </ul>
+                    </div>
+                `,
+                reviews: `
+                    <div class="detail-content">
+                        <h4><i class="fas fa-comments"></i> Отзывы студентов</h4>
+                        <p>${currentUniversity.reviews}</p>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid var(--accent-color);">
+                            <p><strong>Средняя оценка студентов:</strong> ${currentUniversity.rating}/10</p>
+                            <p><strong>Рекомендуют университет:</strong> ${getRecommendationRate(currentUniversity.id)}% студентов</p>
+                            <p><strong>Трудоустройство после выпуска:</strong> ${getEmploymentRate(currentUniversity.id)}% выпускников</p>
+                        </div>
+                    </div>
+                `
+            };
+            
+            universityDetails.innerHTML = `
+                <h2 style="color: var(--primary-color); margin-bottom: 20px;">${currentUniversity.name}</h2>
+                ${sections[currentDetailSection]}
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="cta-button" id="askAboutUniversity">
+                        <i class="fas fa-robot"></i> Спросить ИИ про этот университет
+                    </button>
+                </div>
+            `;
+            
+            // Добавляем обработчик для кнопки ИИ
+            document.getElementById('askAboutUniversity').addEventListener('click', function() {
+                askAboutCurrentUniversity();
+            });
+        }
+
+        // Функция настройки чекбоксов сравнения
+        function setupCompareCheckboxes() {
+            const checkboxes = document.querySelectorAll('.compare-checkbox input');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const maxComparisons = 5;
+                    const checked = document.querySelectorAll('.compare-checkbox input:checked');
+                    
+                    if (checked.length > maxComparisons) {
+                        this.checked = false;
+                        showNotification(`Можно сравнить не более ${maxComparisons} университетов`, 'error');
+                    }
+                });
+            });
+        }
+
+        // Функция сравнения университетов
+        function compareUniversities() {
+            const uni1Id = compareUniversity1.value;
+            const uni2Id = compareUniversity2.value;
+            
+            if (!uni1Id || !uni2Id) {
+                showNotification('Выберите два университета для сравнения', 'error');
+                return;
+            }
+            
+            if (uni1Id === uni2Id) {
+                showNotification('Выберите разные университеты для сравнения', 'error');
+                return;
+            }
+            
+            const uni1 = universitiesData[uni1Id];
+            const uni2 = universitiesData[uni2Id];
+            
+            if (!uni1 || !uni2) return;
+            
+            const comparisonData = [
+                { parameter: 'Название', value1: uni1.name, value2: uni2.name },
+                { parameter: 'Город', value1: uni1.city, value2: uni2.city },
+                { parameter: 'Тип', value1: getTypeName(uni1.type), value2: getTypeName(uni2.type) },
+                { parameter: 'Год основания', value1: uni1.founded, value2: uni2.founded },
+                { parameter: 'Количество студентов', value1: uni1.students, value2: uni2.students },
+                { parameter: 'Рейтинг (из 10)', value1: uni1.rating, value2: uni2.rating },
+                { parameter: 'Направления', value1: uni1.programs.map(p => getProgramName(p)).join(', '), value2: uni2.programs.map(p => getProgramName(p)).join(', ') },
+                { parameter: 'Стоимость обучения (тенге/год)', value1: getCost(uni1.id), value2: getCost(uni2.id) },
+                { parameter: 'Проходной балл', value1: getAdmissionScore(uni1.id), value2: getAdmissionScore(uni2.id) },
+                { parameter: 'Трудоустройство выпускников', value1: getEmploymentRate(uni1.id), value2: getEmploymentRate(uni2.id) }
+            ];
+            
+            let tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Параметр</th>
+                            <th>${uni1.name}</th>
+                            <th>${uni2.name}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            comparisonData.forEach(row => {
+                tableHTML += `
+                    <tr>
+                        <td><strong>${row.parameter}</strong></td>
+                        <td>${row.value1}</td>
+                        <td>${row.value2}</td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+            
+            comparisonTable.innerHTML = tableHTML;
+            
+            // Прокручиваем к таблице
+            comparisonTable.scrollIntoView({ behavior: 'smooth' });
+            
+            showNotification(`Университеты "${uni1.name}" и "${uni2.name}" успешно сравнены`, 'success');
+        }
+
+        // Функция настройки ИИ чата
+        function setupChat() {
+            // Ответы ИИ на часто задаваемые вопросы
+            const aiResponses = {
+                "Назарбаев Университетінің рейтингі қандай?": "Назарбаев Университеті Қазақстандағы жоғары рейтингті университет. Халықаралық рейтингтерде ол QS World University Rankings бойынша әлемдегі ең жақсы 350 университеттің қатарына кіреді. Жергілікті рейтингте ол бірінші орында. Рейтингі 10 баллдық жүйе бойынша 9,8 құрайды.",
+                "Қандай университеттерде медицина бағдарламалары бар?": "Медицина бағдарламалары келесі университеттерде бар:\n1. Назарбаев Университеті (Школа медицины)\n2. ҚазҰМУ (Қазақ ұлттық медицина университеті)\n3. С.Д. Асфендияров атындағы Қазақ ұлттық медицина университеті\n4. Өскемен мемлекеттік медицина академиясы\n5. Қарағанды мемлекеттік медицина университеті\nБұл университеттер медицина саласында білім берудің ең жоғары деңгейін ұсынады.",
+                "Алматы қаласында қандай университеттер бар?": "Алматыда Қазақстанның көптеген жетекші университеттері орналасқан:\n1. әл-Фараби атындағы ҚазҰУ (Қазақ ұлттық университеті)\n2. Қазақстан-Британ техникалық университеті (ҚБТУ)\n3. Сүлеймен Демирел атындағы университет (SDU)\n4. Қазақ ұлттық аграрлық университеті (ҚазҰАУ)\n5. Қазақ ұлттық консерваториясы\n6. Қазақ экономикалық университеті\nБұл қала жоғары білім берудің негізгі орталығы болып табылады.",
+                "Қандай университеттерде төлемсіз оқу мүмкіндігі бар?": "Төлемсіз оқу (мемлекеттік гранттар) келесі университеттерде бар:\n1. Барлық мемлекеттік университеттерде (ҚазҰУ, ҚазҰТУ, т.б.)\n2. Назарбаев Университетінде (көптеген бағдарламалар үшін)\n3. Кейбір жеке университеттерде академиялық жетістіктер үшін\nГранттардың саны әр университетте әртүрлі, әдетте студенттердің 30-50% грантпен оқиды.\nЕНТ жоғары нәтижелері грант алу мүмкіндігін арттырады.",
+                "Қандай университеттерде техникалық бағыттар күшті?": "Техникалық білім беруде келесі университеттер жетекші:\n1. Назарбаев Университеті (Школа инженерии)\n2. Қазақстан-Британ техникалық университеті (ҚБТУ)\n3. әл-Фараби атындағы ҚазҰУ (техникалық факультеттер)\n4. Л.Н. Гумилев атындағы Еуразия ұлттық университеті\n5. Қазақ ұлттық техникалық университеті\n6. Оңтүстік Қазақстан мемлекеттік университеті\nБұл университеттер инженерлік салада ең жақсы дайындықты ұсынады."
+            };
+
+            // Отправка сообщения
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (!message) return;
+                
+                // Добавляем сообщение пользователя
+                addMessage(message, 'user');
+                chatInput.value = '';
+                
+                // Показываем индикатор набора
+                typingIndicator.classList.add('active');
+                
+                // Имитируем задержку ответа ИИ
+                setTimeout(() => {
+                    typingIndicator.classList.remove('active');
+                    
+                    // Проверяем, есть ли готовый ответ
+                    let response = aiResponses[message];
+                    
+                    if (!response) {
+                        // Генерируем общий ответ
+                        response = generateAIResponse(message);
+                    }
+                    
+                    addMessage(response, 'ai');
+                }, 1500);
+            }
+
+            // Добавление сообщения в чат
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}`;
+                
+                const now = new Date();
+                const timeString = now.getHours().toString().padStart(2, '0') + ':' + 
+                                 now.getMinutes().toString().padStart(2, '0');
+                
+                messageDiv.innerHTML = `
+                    ${text}
+                    <div class="message-time">${timeString}</div>
+                `;
+                
+                chatMessages.appendChild(messageDiv);
+                
+                // Прокручиваем вниз
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Генерация ответа ИИ
+            function generateAIResponse(question) {
+                const lowerQuestion = question.toLowerCase();
+                
+                // Определяем тему вопроса
+                if (lowerQuestion.includes('рейтинг') || lowerQuestion.includes('rating')) {
+                    return "Рейтинги университетов Казахстана регулярно обновляются. Назарбаев Университет обычно занимает первое место с рейтингом 9.8/10. КазНУ им. аль-Фараби - второе место с рейтингом 9.2/10. Для получения точной информации по конкретному университету, выберите его в каталоге.";
+                } else if (lowerQuestion.includes('стоимость') || lowerQuestion.includes('цена') || lowerQuestion.includes('cost')) {
+                    return "Стоимость обучения в университетах Казахстана варьируется от 1 до 10 млн тенге в год. Государственные университеты предлагают гранты, покрывающие обучение для 30-50% студентов. Назарбаев Университет предоставляет гранты для большинства студентов. Подробную информацию о стоимости можно найти в деталях каждого университета.";
+                } else if (lowerQuestion.includes('поступлен') || lowerQuestion.includes('admission')) {
+                    return "Для поступления в казахстанские университеты требуется сертификат ЕНТ/КТА. Минимальный проходной балл зависит от университета и специальности. Дополнительно могут потребоваться внутренние экзамены, собеседование или портфолио. Иностранные студенты сдают экзамены по системе университета.";
+                } else if (lowerQuestion.includes('общежит') || lowerQuestion.includes('hostel')) {
+                    return "Большинство университетов предоставляют общежития для иногородних студентов. Стоимость проживания составляет 20-50 тысяч тенге в месяц. Назарбаев Университет предоставляет современные общежития в кампусе. Информация о наличии мест и условиях размещения указана в деталях каждого университета.";
+                } else {
+                    return "Я могу помочь вам с информацией об университетах Казахстана. Задайте более конкретный вопрос или выберите один из готовых вопросов выше. Например, спросите о рейтингах, стоимости обучения, программах или условиях поступления.";
+                }
+            }
+
+            // Спросить о текущем университете
+            function askAboutCurrentUniversity() {
+                if (!currentUniversity) {
+                    showNotification('Сначала выберите университет', 'error');
+                    return;
+                }
+                
+                // Открываем чат
+                aiChatPanel.classList.add('active');
+                
+                // Добавляем вопрос
+                const question = `Расскажи подробнее об университете ${currentUniversity.name}`;
+                chatInput.value = question;
+                sendMessage();
+            }
+
+            // Обработчики событий
+            chatSend.addEventListener('click', sendMessage);
+            
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            quickButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const question = this.getAttribute('data-question');
+                    chatInput.value = question;
+                    sendMessage();
+                });
+            });
+            
+            // Обработчики для кнопок "Спросить ИИ"
+            heroChatBtn.addEventListener('click', function() {
+                aiChatPanel.classList.add('active');
+                chatInput.focus();
+            });
+            
+            featureChatBtn.addEventListener('click', function() {
+                aiChatPanel.classList.add('active');
+                chatInput.focus();
+            });
+        }
+
+        // Функция настройки доступности
+        function setupAccessibility() {
+            // Высокая контрастность
+            highContrastToggle.addEventListener('click', function() {
+                document.body.classList.toggle('high-contrast');
+                document.querySelectorAll('header, footer, .university-card, .feature-card').forEach(el => {
+                    el.classList.toggle('high-contrast-light');
+                });
+                document.querySelectorAll('h1, h2, h3, h4, p, span, a, li').forEach(el => {
+                    el.classList.toggle('high-contrast-text');
+                });
+                
+                const isActive = document.body.classList.contains('high-contrast');
+                showNotification(isActive ? 'Режим высокой контрастности включен' : 'Режим высокой контрастности выключен', 'info');
+            });
+            
+            // Увеличение текста
+            textSizeIncrease.addEventListener('click', function() {
+                document.body.classList.remove('text-large', 'text-xlarge');
+                
+                if (document.body.classList.contains('text-large')) {
+                    document.body.classList.remove('text-large');
+                    document.body.classList.add('text-xlarge');
+                } else if (document.body.classList.contains('text-xlarge')) {
+                    // Уже максимальный размер
+                } else {
+                    document.body.classList.add('text-large');
+                }
+                
+                showNotification('Размер текста увеличен', 'info');
+            });
+            
+            // Уменьшение текста
+            textSizeDecrease.addEventListener('click', function() {
+                document.body.classList.remove('text-large', 'text-xlarge');
+                
+                if (document.body.classList.contains('text-xlarge')) {
+                    document.body.classList.remove('text-xlarge');
+                    document.body.classList.add('text-large');
+                } else if (document.body.classList.contains('text-large')) {
+                    document.body.classList.remove('text-large');
+                } else {
+                    // Уже минимальный размер
+                }
+                
+                showNotification('Размер текста уменьшен', 'info');
+            });
+            
+            // Озвучивание контента
+            speakContent.addEventListener('click', function() {
+                if ('speechSynthesis' in window) {
+                    const speech = new SpeechSynthesisUtterance();
+                    speech.text = getCurrentSectionText();
+                    speech.lang = 'ru-RU';
+                    speech.rate = 1;
+                    speech.pitch = 1;
+                    window.speechSynthesis.speak(speech);
+                    
+                    showNotification('Озвучивание раздела началось', 'info');
+                } else {
+                    showNotification('Ваш браузер не поддерживает озвучивание текста', 'error');
+                }
+            });
+            
+            // Сброс настроек доступности
+            resetAccessibility.addEventListener('click', function() {
+                document.body.classList.remove('high-contrast', 'text-large', 'text-xlarge', 'reader-mode');
+                document.querySelectorAll('.high-contrast-light, .high-contrast-text').forEach(el => {
+                    el.classList.remove('high-contrast-light', 'high-contrast-text');
+                });
+                
+                showNotification('Настройки доступности сброшены', 'success');
+            });
+        }
+
+        // Функция инициализации статуса API
+        function initializeApiStatus() {
+            const apiStatus = document.getElementById('apiStatus');
+            
+            // Имитируем проверку соединения
+            setTimeout(() => {
+                apiStatus.innerHTML = '<i class="fas fa-check-circle"></i> <span>Соединение с AI API установлено</span>';
+                apiStatus.className = 'api-status connected';
+            }, 2000);
+            
+            // Обработчики для настроек
+            document.getElementById('saveSettings').addEventListener('click', function() {
+                showNotification('Настройки AI успешно сохранены', 'success');
+                settingsPanel.classList.remove('active');
+            });
+            
+            document.getElementById('testApiConnection').addEventListener('click', function() {
+                apiStatus.innerHTML = '<i class="fas fa-sync fa-spin"></i> <span>Проверка соединения...</span>';
+                apiStatus.className = 'api-status';
+                
+                setTimeout(() => {
+                    apiStatus.innerHTML = '<i class="fas fa-check-circle"></i> <span>Соединение с AI API установлено</span>';
+                    apiStatus.className = 'api-status connected';
+                    showNotification('Подключение к AI API успешно проверено', 'success');
+                }, 1500);
+            });
+        }
+
+        // Функция показа уведомления
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            let icon = 'fas fa-info-circle';
+            if (type === 'success') icon = 'fas fa-check-circle';
+            if (type === 'error') icon = 'fas fa-exclamation-circle';
+            
+            notification.innerHTML = `
+                <i class="${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            notificationContainer.appendChild(notification);
+            
+            // Удаляем уведомление через 5 секунд
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Вспомогательные функции
+        function getUniversityIcon(universityId) {
+            const icons = {
+                'nu': 'fas fa-atom',
+                'kaznu': 'fas fa-book',
+                'kbtu': 'fas fa-cogs',
+                'sdu': 'fas fa-university',
+                'kazguu': 'fas fa-globe-americas',
+                'kaznaru': 'fas fa-tractor'
+            };
+            return icons[universityId] || 'fas fa-university';
+        }
+
+        function getUniversityColor(universityId) {
+            const colors = {
+                'nu': '#003366',
+                'kaznu': '#8B0000',
+                'kbtu': '#006400',
+                'sdu': '#4B0082',
+                'kazguu': '#8B4513',
+                'kaznaru': '#228B22'
+            };
+            return colors[universityId] || '#003366';
+        }
+
+        function getCityValue(city) {
+            const mapping = {
+                'Алматы': 'almaty',
+                'Нур-Султан': 'nur-sultan',
+                'Шымкент': 'shymkent',
+                'Караганда': 'karaganda',
+                'Актобе': 'aktobe'
+            };
+            return mapping[city] || city.toLowerCase();
+        }
+
+        function getCityText(city) {
+            return city;
+        }
+
+        function getTypeName(type) {
+            const types = {
+                'national': 'Национальный',
+                'state': 'Государственный',
+                'private': 'Частный',
+                'international': 'Международный'
+            };
+            return types[type] || type;
+        }
+
+        function getProgramName(program) {
+            const programs = {
+                'technical': 'Техническое',
+                'medical': 'Медицинское',
+                'humanitarian': 'Гуманитарное',
+                'economic': 'Экономическое'
+            };
+            return programs[program] || program;
+        }
+
+        function getCost(universityId) {
+            const costs = {
+                'nu': '8-10 млн (гранты для большинства)',
+                'kaznu': '1.5-3 млн',
+                'kbtu': '2.5-4.5 млн',
+                'sdu': '1.8-3.5 млн',
+                'kazguu': '1.8-2.8 млн',
+                'kaznaru': '1.2-2.2 млн'
+            };
+            return costs[universityId] || 'Уточняйте в университете';
+        }
+
+        function getAdmissionScore(universityId) {
+            const scores = {
+                'nu': '125+ (ЕНТ) + дополнительно экзамены NU',
+                'kaznu': '105-130 (в зависимости от специальности)',
+                'kbtu': '100-120',
+                'sdu': '90-110',
+                'kazguu': '110-125 (для международных отношений)',
+                'kaznaru': '85-105'
+            };
+            return scores[universityId] || 'Зависит от специальности';
+        }
+
+        function getCampusInfo(universityId, type) {
+            const info = {
+                'nu': { buildings: '15 корпусов', dormitories: '5 общежитий', library: '1 млн томов', sports: 'полный комплекс', cafes: '10 столовых и кафе' },
+                'kaznu': { buildings: '18 корпусов', dormitories: '8 общежитий', library: '2 млн томов', sports: 'стадион, бассейн', cafes: '15 столовых' },
+                'kbtu': { buildings: '8 корпусов', dormitories: '3 общежития', library: '500 тыс. томов', sports: 'спортзалы', cafes: '5 кафе' },
+                'sdu': { buildings: '12 корпусов', dormitories: '6 общежитий', library: '300 тыс. томов', sports: 'стадион, теннисные корты', cafes: '8 кафе' },
+                'kazguu': { buildings: '5 корпусов', dormitories: '2 общежития', library: '400 тыс. томов', sports: 'спортзал', cafes: '3 столовые' },
+                'kaznaru': { buildings: '10 корпусов', dormitories: '5 общежитий', library: '600 тыс. томов', sports: 'стадион, спортзалы', cafes: '6 столовых' }
+            };
+            return info[universityId]?.[type] || 'Есть';
+        }
+
+        function getRecommendationRate(universityId) {
+            const rates = {
+                'nu': 95,
+                'kaznu': 88,
+                'kbtu': 85,
+                'sdu': 82,
+                'kazguu': 87,
+                'kaznaru': 80
+            };
+            return rates[universityId] || 80;
+        }
+
+        function getEmploymentRate(universityId) {
+            const rates = {
+                'nu': 98,
+                'kaznu': 90,
+                'kbtu': 92,
+                'sdu': 85,
+                'kazguu': 88,
+                'kaznaru': 83
+            };
+            return rates[universityId] || 85;
+        }
+
+        function getCurrentSectionText() {
+            // Получаем текст текущего раздела
+            const activeSection = document.querySelector('section:target') || document.querySelector('section');
+            if (!activeSection) return 'Контент не найден';
+            
+            // Убираем элементы навигации и кнопки
+            const clone = activeSection.cloneNode(true);
+            clone.querySelectorAll('nav, .cta-button, .details-buttons, .comparison-controls').forEach(el => el.remove());
+            
+            return clone.textContent.substring(0, 500) + '...';
+        }
+
+        // Обработчики событий
+        accessibilityToggle.addEventListener('click', function() {
+            accessibilityPanel.classList.toggle('active');
+            settingsPanel.classList.remove('active');
+        });
+
+        settingsToggle.addEventListener('click', function() {
+            settingsPanel.classList.toggle('active');
+            accessibilityPanel.classList.remove('active');
+        });
+
+        aiChatToggle.addEventListener('click', function() {
+            aiChatPanel.classList.toggle('active');
+            chatInput.focus();
+        });
+
+        chatClose.addEventListener('click', function() {
+            aiChatPanel.classList.remove('active');
+        });
+
+        mobileMenuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+
+        // Закрытие меню при клике вне его
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-menu') && !e.target.closest('.mobile-menu-btn')) {
+                navMenu.classList.remove('active');
+            }
+            
+            if (!e.target.closest('.accessibility-panel') && !e.target.closest('.accessibility-btn')) {
+                accessibilityPanel.classList.remove('active');
+            }
+            
+            if (!e.target.closest('.settings-panel') && !e.target.closest('.settings-btn')) {
+                settingsPanel.classList.remove('active');
+            }
+            
+            if (!e.target.closest('.ai-chat-panel') && !e.target.closest('.ai-chat-btn') && !e.target.closest('#heroChatBtn') && !e.target.closest('#featureChatBtn')) {
+                aiChatPanel.classList.remove('active');
+            }
+        });
+
+        // Поиск университетов
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        function performSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            if (!query) return;
+            
+            const results = Object.values(universitiesData).filter(university => 
+                university.name.toLowerCase().includes(query) || 
+                university.description.toLowerCase().includes(query) ||
+                university.city.toLowerCase().includes(query)
+            );
+            
+            if (results.length > 0) {
+                // Прокручиваем к каталогу
+                document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+                
+                // Подсвечиваем найденные карточки
+                document.querySelectorAll('.university-card').forEach(card => {
+                    const universityId = card.dataset.id;
+                    const isVisible = results.some(u => u.id === universityId);
+                    card.style.opacity = isVisible ? '1' : '0.3';
+                    card.style.pointerEvents = isVisible ? 'all' : 'none';
+                });
+                
+                showNotification(`Найдено ${results.length} университетов`, 'success');
+            } else {
+                showNotification('Университеты по вашему запросу не найдены', 'error');
+            }
+        }
+
+        // Фильтрация университетов
+        applyFilters.addEventListener('click', applyUniversityFilters);
+        resetFilters.addEventListener('click', resetUniversityFilters);
+
+        function applyUniversityFilters() {
+            const city = cityFilter.value;
+            const type = typeFilter.value;
+            const program = programFilter.value;
+            const search = searchFilter.value.toLowerCase();
+            
+            document.querySelectorAll('.university-card').forEach(card => {
+                const matchesCity = city === 'all' || card.dataset.city === city;
+                const matchesType = type === 'all' || card.dataset.type === type;
+                const matchesProgram = program === 'all' || card.dataset.programs.includes(program);
+                const matchesSearch = !search || card.querySelector('h3').textContent.toLowerCase().includes(search);
+                
+                const isVisible = matchesCity && matchesType && matchesProgram && matchesSearch;
+                card.style.display = isVisible ? 'block' : 'none';
+            });
+            
+            const visibleCards = document.querySelectorAll('.university-card[style="display: block"]').length;
+            showNotification(`Отображено ${visibleCards} университетов`, 'info');
+        }
+
+        function resetUniversityFilters() {
+            cityFilter.value = 'all';
+            typeFilter.value = 'all';
+            programFilter.value = 'all';
+            searchFilter.value = '';
+            
+            document.querySelectorAll('.university-card').forEach(card => {
+                card.style.display = 'block';
+                card.style.opacity = '1';
+                card.style.pointerEvents = 'all';
+            });
+            
+            showNotification('Фильтры сброшены', 'info');
+        }
+
+        // Детальная информация об университетах
+        universitySelect.addEventListener('change', function() {
+            if (this.value) {
+                showUniversityDetails(this.value);
+            } else {
+                universityDetails.classList.add('hidden');
+            }
+        });
+
+        detailButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const section = this.dataset.section;
+                currentDetailSection = section;
+                
+                // Обновляем активную кнопку
+                detailButtons.forEach(btn => btn.style.backgroundColor = '');
+                this.style.backgroundColor = 'var(--primary-color)';
+                
+                if (currentUniversity) {
+                    updateUniversityDetails();
+                }
+            });
+        });
+
+        // Сравнение университетов
+        compareButton.addEventListener('click', compareUniversities);
+
+        // 3D туры
+        tourNu.addEventListener('click', function() {
+            showNotification('Загрузка 3D тура по Назарбаев Университету...', 'info');
+        });
+
+        tourKaznu.addEventListener('click', function() {
+            showNotification('Загрузка 3D тура по КазНУ им. аль-Фараби...', 'info');
+        });
+
+        tourKbtu.addEventListener('click', function() {
+            showNotification('Загрузка 3D тура по КБТУ...', 'info');
+        });
+
+        // Переключение языка
+        langRu.addEventListener('click', function() {
+            setActiveLanguage('ru');
+            showNotification('Язык изменен на Русский', 'info');
+        });
+
+        langKk.addEventListener('click', function() {
+            setActiveLanguage('kk');
+            showNotification('Тіл қазақ тіліне ауыстырылды', 'info');
+        });
+
+        langEn.addEventListener('click', function() {
+            setActiveLanguage('en');
+            showNotification('Language changed to English', 'info');
+        });
+
+        function setActiveLanguage(lang) {
+            document.querySelectorAll('.lang-switcher button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            if (lang === 'ru') langRu.classList.add('active');
+            if (lang === 'kk') langKk.classList.add('active');
+            if (lang === 'en') langEn.classList.add('active');
+            
+            // Здесь можно добавить логику перевода контента
+        }
+
+        // Плавная прокрутка для навигационных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Обновляем активный пункт меню
+                    document.querySelectorAll('.nav-menu a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Прокручиваем к цели
+                    targetElement.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Инициализация активного пункта меню при загрузке
+        function setActiveNavOnScroll() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 200)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', setActiveNavOnScroll);
+        
+        // Инициализируем активный пункт меню при загрузке
+        setActiveNavOnScroll();
+    </script>
+</body>
+</html>
